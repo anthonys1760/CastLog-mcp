@@ -6,8 +6,19 @@ import type { DemoCatch, DemoDataset, DemoSpot } from './generate.js';
 const here = dirname(fileURLToPath(import.meta.url));
 
 function load(): DemoDataset {
-  const raw = readFileSync(join(here, 'fixtures', 'demo-dataset.json'), 'utf8');
-  return JSON.parse(raw) as DemoDataset;
+  const candidates = [
+    join(here, 'fixtures', 'demo-dataset.json'),
+    join(process.cwd(), 'src', 'demo', 'fixtures', 'demo-dataset.json'),
+    join(process.cwd(), 'dist', 'demo', 'fixtures', 'demo-dataset.json'),
+  ];
+  for (const path of candidates) {
+    try {
+      return JSON.parse(readFileSync(path, 'utf8')) as DemoDataset;
+    } catch {
+      // The Vercel bundle keeps the fixture at the project-relative path.
+    }
+  }
+  throw new Error('demo dataset missing');
 }
 
 let cached: DemoDataset | undefined;

@@ -14,7 +14,7 @@
     "url": "https://github.com/anthonys1760/CastLog-mcp/issues"
   },
   "engines": {
-    "node": ">=22"
+    "node": "22.x"
   },
   "bin": {
     "castlog-mcp": "./dist/cli.js"

@@ -1,8 +1,11 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
   "functions": {
     "api/mcp.ts": {
-      "runtime": "nodejs22.x",
-      "maxDuration": 10
+      "maxDuration": 10,
+      "includeFiles": "src/demo/fixtures/**"
     }
   },
   "rewrites": [
