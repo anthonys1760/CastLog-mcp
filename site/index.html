@@ -49,10 +49,10 @@
           </div>
           <div class="hero-cmd code-block">
             <header>
-              <span>Local build (stdio). npm publish is pending.</span>
+              <span>Clone and build</span>
               <button class="copy" type="button" aria-label="Copy install command">Copy</button>
             </header>
-            <pre>node dist/cli.js --demo</pre>
+            <pre>git clone https://github.com/anthonys1760/CastLog-mcp.git &amp;&amp; cd CastLog-mcp &amp;&amp; npm ci &amp;&amp; npm run build</pre>
           </div>
         </div>
       </section>
@@ -154,7 +154,7 @@
               <text class="sub" x="94" y="240" text-anchor="middle">--demo</text>
               <rect class="box" x="188" y="200" width="156" height="52" rx="8" />
               <text class="label" x="266" y="222" text-anchor="middle">Demo HTTP</text>
-              <text class="sub" x="266" y="240" text-anchor="middle">stateless, not deployed</text>
+              <text class="sub" x="266" y="240" text-anchor="middle">stateless HTTP</text>
               <line x1="94" y1="252" x2="180" y2="288" stroke="#4bffa5" marker-end="url(#arrow)" />
               <line x1="266" y1="252" x2="180" y2="288" stroke="#4bffa5" marker-end="url(#arrow)" />
               <rect class="box" x="40" y="292" width="280" height="64" rx="8" />
@@ -557,7 +557,7 @@
               <h3>Demo mode</h3>
               <p>Public, unauthenticated, and safe to try in half a minute.</p>
               <ul>
-                <li>Run a local build with <code>node dist/cli.js --demo</code> (stdio). A stateless HTTP handler is in the repo and is not deployed.</li>
+                <li>Clone the repository, then run <code>node dist/cli.js --demo</code>. Or connect a client to the hosted demo in Quick start. No paid add-on.</li>
                 <li>Synthetic catches and recorded weather fixtures. No production data.</li>
                 <li>No auth and no outbound calls. Anonymous traffic stays off the CastLog project.</li>
                 <li>The full redaction path still runs, so the demo is also a live proof of the privacy model.</li>
@@ -610,46 +610,39 @@
         </div>
       </section>
 
-      <section class="section" id="start">
+      <section class="section" id="start" data-demo-url="https://castlog-mcp.vercel.app/api/mcp">
         <div class="db-container">
           <h2 class="section-title">Quick start</h2>
           <p class="lede">
-            Demo mode over stdio. The package is not on npm yet, so these snippets run <code>dist/cli.js</code> from a checkout after <code>npm run build</code>. Replace the path. After a future publish, pin <code>npx -y castlog-mcp@0.1.0 --demo</code>. The HTTP handler is not deployed, so there is no host URL to paste.
+            The package is private. Clone and build, then point a client at <code>dist/cli.js</code>. The hosted Streamable HTTP demo is the last tab. Its URL is the <code>data-demo-url</code> on this section, filled into that tab when the page loads.
           </p>
 
           <div class="install">
-            <input type="radio" name="install" id="tab-stdio" checked />
+            <input type="radio" name="install" id="tab-clone" checked />
             <input type="radio" name="install" id="tab-cursor" />
-            <input type="radio" name="install" id="tab-vscode" />
             <input type="radio" name="install" id="tab-claude-code" />
+            <input type="radio" name="install" id="tab-hosted" />
             <div class="tab-list" role="tablist" aria-label="Client config">
-              <label for="tab-stdio">stdio / Claude Desktop</label>
+              <label for="tab-clone">Clone</label>
               <label for="tab-cursor">Cursor</label>
-              <label for="tab-vscode">VS Code</label>
               <label for="tab-claude-code">Claude Code</label>
+              <label for="tab-hosted">Hosted</label>
             </div>
 
-            <div class="tab-panel" id="panel-stdio">
+            <div class="tab-panel" id="panel-clone">
               <div class="code-block">
                 <header>
-                  <span>claude_desktop_config.json</span>
-                  <button class="copy" type="button" aria-label="Copy Claude Desktop config">Copy</button>
+                  <span>Terminal</span>
+                  <button class="copy" type="button" aria-label="Copy clone command">Copy</button>
                 </header>
-                <pre>{
-  "mcpServers": {
-    "castlog": {
-      "command": "node",
-      "args": ["/absolute/path/to/CastLog-mcp/dist/cli.js", "--demo"]
-    }
-  }
-}</pre>
+                <pre>git clone https://github.com/anthonys1760/CastLog-mcp.git &amp;&amp; cd CastLog-mcp &amp;&amp; npm ci &amp;&amp; npm run build</pre>
               </div>
             </div>
 
             <div class="tab-panel" id="panel-cursor">
               <div class="code-block">
                 <header>
-                  <span>.cursor/mcp.json</span>
+                  <span>~/.cursor/mcp.json</span>
                   <button class="copy" type="button" aria-label="Copy Cursor config">Copy</button>
                 </header>
                 <pre>{
@@ -663,31 +656,50 @@
               </div>
             </div>
 
-            <div class="tab-panel" id="panel-vscode">
+            <div class="tab-panel" id="panel-claude-code">
               <div class="code-block">
                 <header>
-                  <span>.vscode/mcp.json</span>
-                  <button class="copy" type="button" aria-label="Copy VS Code config">Copy</button>
+                  <span>.mcp.json</span>
+                  <button class="copy" type="button" aria-label="Copy Claude Code config">Copy</button>
                 </header>
                 <pre>{
-  "servers": {
+  "mcpServers": {
     "castlog": {
-      "type": "stdio",
       "command": "node",
       "args": ["/absolute/path/to/CastLog-mcp/dist/cli.js", "--demo"]
     }
   }
 }</pre>
               </div>
-            </div>
-
-            <div class="tab-panel" id="panel-claude-code">
               <div class="code-block">
                 <header>
                   <span>Terminal</span>
                   <button class="copy" type="button" aria-label="Copy Claude Code command">Copy</button>
                 </header>
                 <pre>claude mcp add castlog -- node /absolute/path/to/CastLog-mcp/dist/cli.js --demo</pre>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="panel-hosted">
+              <div class="code-block">
+                <header>
+                  <span>Claude Code</span>
+                  <button class="copy" type="button" aria-label="Copy hosted Claude Code command">Copy</button>
+                </header>
+                <pre>claude mcp add --transport http castlog-demo __HOSTED_DEMO_URL__</pre>
+              </div>
+              <div class="code-block">
+                <header>
+                  <span>~/.cursor/mcp.json</span>
+                  <button class="copy" type="button" aria-label="Copy hosted Cursor config">Copy</button>
+                </header>
+                <pre>{
+  "mcpServers": {
+    "castlog-demo": {
+      "url": "__HOSTED_DEMO_URL__"
+    }
+  }
+}</pre>
               </div>
             </div>
           </div>
@@ -699,7 +711,7 @@
     <footer class="site-footer">
       <div class="db-container">
         <p>
-          Unreleased 0.1.0. MIT License, copyright 2026 Anthony Smith. Private repository. SECURITY.md, THREAT_MODEL.md, and CHANGELOG.md are in the repo. GitHub Pages is not enabled.
+          0.1.0. MIT License, copyright 2026 Anthony Smith. Source and docs are in the repository.
         </p>
         <nav aria-label="Footer">
           <a href="https://anthonysdigital.net">Portfolio</a>
@@ -712,6 +724,15 @@
 
     <script>
       (function () {
+        var start = document.getElementById("start");
+        var demoUrl = start ? start.getAttribute("data-demo-url") : "";
+        if (demoUrl) {
+          document.querySelectorAll("pre").forEach(function (pre) {
+            if (pre.textContent.indexOf("__HOSTED_DEMO_URL__") !== -1) {
+              pre.textContent = pre.textContent.split("__HOSTED_DEMO_URL__").join(demoUrl);
+            }
+          });
+        }
         var status = document.getElementById("copy-status");
         document.querySelectorAll(".copy").forEach(function (button) {
           button.addEventListener("click", function () {

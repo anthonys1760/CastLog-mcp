@@ -1,18 +1,32 @@
 name: pages
 
-# Does not deploy. GitHub Pages stays off until Anthony says yes.
+# Deploys site/ once GitHub Pages is set to "GitHub Actions".
+# Until that source is selected, deploy-pages fails and publishes nothing.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  note:
+  deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Pages is not enabled
-        run: |
-          echo "This workflow does not publish GitHub Pages."
-          echo "Enabling Pages, or deploying the demo endpoint, needs Anthony's yes."
-          exit 0
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

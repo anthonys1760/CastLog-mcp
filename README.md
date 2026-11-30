@@ -22,21 +22,21 @@ flowchart LR
   tools --> core --> guard --> data
 ```
 
+Landing page: [https://anthonys1760.github.io/CastLog-mcp/](https://anthonys1760.github.io/CastLog-mcp/). Repository: [https://github.com/anthonys1760/CastLog-mcp](https://github.com/anthonys1760/CastLog-mcp).
+
 ## Demo quickstart
 
-Requires Node.js 22. The package is **not published to npm yet**. These configs run a local build.
+Requires Node.js 22. The package is private. Clone and build:
 
 ```bash
-npm ci
-npm run build
-node dist/cli.js --demo
+git clone https://github.com/anthonys1760/CastLog-mcp.git && cd CastLog-mcp && npm ci && npm run build
 ```
 
 Without `--demo` the process prints that account mode is Planned and exits nonzero.
 
-### Cursor
+### Local stdio
 
-`.cursor/mcp.json`:
+Cursor `~/.cursor/mcp.json`:
 
 ```json
 {
@@ -49,26 +49,52 @@ Without `--demo` the process prints that account mode is Planned and exits nonze
 }
 ```
 
-### Claude Code
-
-```bash
-claude mcp add castlog -- node /absolute/path/to/CastLog-mcp/dist/cli.js --demo
-```
-
-### After a future npm publish
+Claude Code `.mcp.json`:
 
 ```json
 {
   "mcpServers": {
     "castlog": {
-      "command": "npx",
-      "args": ["-y", "castlog-mcp@0.1.0", "--demo"]
+      "command": "node",
+      "args": ["/absolute/path/to/CastLog-mcp/dist/cli.js", "--demo"]
     }
   }
 }
 ```
 
-Pin the version. Do not point a client at a host: the demo HTTP handler is in the repo and is **not deployed**.
+```bash
+claude mcp add castlog -- node /absolute/path/to/CastLog-mcp/dist/cli.js --demo
+```
+
+### Hosted demo
+
+Streamable HTTP: https://castlog-mcp.vercel.app/api/mcp
+
+Claude Code, using the URL on the line above:
+
+```bash
+claude mcp add --transport http castlog-demo <hosted demo URL>
+```
+
+Cursor `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "castlog-demo": {
+      "url": "<hosted demo URL>"
+    }
+  }
+}
+```
+
+## Demo HTTP endpoint
+
+`api/mcp.ts` is a stateless Vercel Hobby function on the Node.js 22 runtime. It does not use a paid add-on. CI does not deploy it.
+
+No environment variable is required. When `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are both unset, the per-IP limit is in memory (20 requests per minute, or `DEMO_RATE_LIMIT_PER_MIN`).
+
+`Host` and `Origin` must match localhost or `*.vercel.app`, plus any comma-separated hostnames in `ALLOWED_HOSTS`. `GET /` and `GET /health` return `{ "ok": true, "name": "castlog-mcp", "mode": "demo", "version": "0.1.0" }`. MCP traffic uses the `/api/mcp` path from the hosted demo line above.
 
 ## Tools
 
@@ -85,11 +111,11 @@ A recorded call against `spot-7f3a` returns **67 / Good bite / Falling -3 / 6h**
 
 ## Demo mode and Planned account mode
 
-|           | Demo mode (this release)                                          | Account mode (Planned)                |
-| --------- | ----------------------------------------------------------------- | ------------------------------------- |
-| Data      | Seeded synthetic catches and fixture weather                      | The signed-in user's journal          |
-| Transport | stdio via `--demo`. Stateless HTTP handler included, not deployed | OAuth 2.1 on a Supabase Edge Function |
-| Auth      | None. Starting without `--demo` exits                             | Not built. No auth code paths         |
+|           | Demo mode (this release)                             | Account mode (Planned)                |
+| --------- | ---------------------------------------------------- | ------------------------------------- |
+| Data      | Seeded synthetic catches and fixture weather         | The signed-in user's journal          |
+| Transport | stdio via `--demo`, or Streamable HTTP at `/api/mcp` | OAuth 2.1 on a Supabase Edge Function |
+| Auth      | None. Starting without `--demo` exits                | Not built. No auth code paths         |
 
 Water bodies are aliases such as `spot-7f3a`. Tool output does not include coordinates, real water names, notes, or photos. A leak guard fails closed with JSON-RPC error `-32000` and the message `redaction_guard`.
 
@@ -107,4 +133,4 @@ npm run check:secrets
 
 ## Status
 
-Private repository. Nothing here is published, tagged, or deployed. Merge, making the repo public, npm publish, GitHub Pages, and deploying the demo endpoint each need Anthony's yes.
+The package stays private. Making the repository public, selecting GitHub Pages source "GitHub Actions", and creating the Vercel Hobby project are still manual. This repository does not tag or deploy on its own.

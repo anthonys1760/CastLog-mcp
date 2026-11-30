@@ -1,6 +1,6 @@
 # Contributing
 
-This repository is private. Open a pull request into `main` for review. Do not merge, publish, tag, deploy, or change repository visibility unless Anthony has said yes in the thread.
+Open a pull request into `main` for review. Do not merge, tag, publish, deploy, or change repository visibility from a pull request. Those steps are listed in the README and stay manual.
 
 ## Local checks
 
@@ -20,7 +20,7 @@ node dist/cli.js --demo
 
 `npm run record:demo` prints a transcript from the built server. Update `docs/demo-transcript.md` and `site/` when that output changes, and say that the page shows a recorded run.
 
-If you change a tool schema, run `npx tsx scripts/check-tools-lock.ts --write`, bump the version, and add a CHANGELOG entry. A tool-definition change is at least a minor bump. Removing a field is major.
+If you change a tool schema, run `npm exec -- tsx scripts/check-tools-lock.ts --write`, bump the version, and add a CHANGELOG entry. A tool-definition change is at least a minor bump. Removing a field is major.
 
 ## Data rules
 
@@ -28,6 +28,10 @@ If you change a tool schema, run `npx tsx scripts/check-tools-lock.ts --write`, 
 - The water-name denylist belongs in the leak guard and its tests. Do not copy those names into the landing page, the demo dataset, or example tool output.
 - Do not add a Supabase client, an OAuth path, or a production CastLog credential. Account mode is Planned.
 
+## Pages
+
+The package is private. Do not publish it. The Pages workflow deploys `site/` on a push to `main` only after the repository's Pages source is GitHub Actions.
+
 ## Secrets
 
-`.env` is gitignored. `.env.example` lists optional Upstash variable names and contains no values. CI greps the tree for service-role and similar names and runs gitleaks.
+`.env` is gitignored. `.env.example` lists optional variable names and contains no values. None are required. CI greps the tree for service-role and similar names and runs gitleaks.

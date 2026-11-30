@@ -211,6 +211,78 @@ test('demo HTTP rejects a foreign origin and host, caps the body, and rate limit
   );
   assert.equal(evilHost.status, 403);
 
+  const fromVercelPage = await handleDemoHttp(
+    new Request('http://127.0.0.1/health', {
+      method: 'GET',
+      headers: { host: '127.0.0.1', origin: 'https://castlog-mcp.vercel.app' },
+    }),
+  );
+  assert.equal(fromVercelPage.status, 200);
+
+  const vercelHost = await handleDemoHttp(
+    new Request('http://castlog-mcp.vercel.app/health', {
+      method: 'GET',
+      headers: { host: 'castlog-mcp.vercel.app' },
+    }),
+  );
+  assert.equal(vercelHost.status, 200);
+  const health = (await vercelHost.json()) as { ok: boolean; mode: string; name: string };
+  assert.equal(health.ok, true);
+  assert.equal(health.mode, 'demo');
+  assert.equal(health.name, 'castlog-mcp');
+
+  const rootHealth = await handleDemoHttp(
+    new Request('http://castlog-mcp.vercel.app/', {
+      method: 'GET',
+      headers: { host: 'castlog-mcp.vercel.app' },
+    }),
+  );
+  assert.equal(rootHealth.status, 200);
+  assert.equal(((await rootHealth.json()) as { ok: boolean }).ok, true);
+
+  const rewritten = await handleDemoHttp(
+    new Request('http://castlog-mcp.vercel.app/api/mcp?castlog=health', {
+      method: 'GET',
+      headers: { host: 'castlog-mcp.vercel.app' },
+    }),
+  );
+  assert.equal(rewritten.status, 200);
+  assert.equal(((await rewritten.json()) as { mode: string }).mode, 'demo');
+
+  const mcpPath = await handleDemoHttp(
+    new Request('http://castlog-mcp.vercel.app/api/mcp', {
+      method: 'POST',
+      headers: { host: 'castlog-mcp.vercel.app', 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping' }),
+    }),
+  );
+  assert.notEqual(mcpPath.status, 403);
+  const mcpBody = await mcpPath.text();
+  assert.equal(mcpBody.includes('"mode"'), false);
+
+  const nested = await handleDemoHttp(
+    new Request('http://evil.vercel.app.example/health', {
+      method: 'GET',
+      headers: { host: 'evil.vercel.app.example' },
+    }),
+  );
+  assert.equal(nested.status, 403);
+
+  const previous = process.env.ALLOWED_HOSTS;
+  process.env.ALLOWED_HOSTS = 'demo.example';
+  try {
+    const extra = await handleDemoHttp(
+      new Request('http://demo.example/health', {
+        method: 'GET',
+        headers: { host: 'demo.example' },
+      }),
+    );
+    assert.equal(extra.status, 200);
+  } finally {
+    if (previous === undefined) delete process.env.ALLOWED_HOSTS;
+    else process.env.ALLOWED_HOSTS = previous;
+  }
+
   const huge = await handleDemoHttp(
     new Request('http://127.0.0.1/mcp', {
       method: 'POST',

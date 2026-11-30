@@ -4,9 +4,17 @@
   "description": "Read-only MCP server for a fishing log. Demo mode serves synthetic catches and recorded weather. Account mode is planned.",
   "type": "module",
   "license": "MIT",
-  "private": false,
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anthonys1760/CastLog-mcp.git"
+  },
+  "homepage": "https://anthonys1760.github.io/CastLog-mcp/",
+  "bugs": {
+    "url": "https://github.com/anthonys1760/CastLog-mcp/issues"
+  },
   "engines": {
-    "node": ">=22"
+    "node": "22.x"
   },
   "bin": {
     "castlog-mcp": "./dist/cli.js"
@@ -15,13 +23,8 @@
     "dist",
     "LICENSE",
     "README.md",
-    "CHANGELOG.md",
-    "SECURITY.md"
+    "CHANGELOG.md"
   ],
-  "publishConfig": {
-    "access": "public",
-    "provenance": true
-  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node scripts/copy-fixtures.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
