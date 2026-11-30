@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CastLog MCP — an MCP server that never gives away your spots</title>
+    <meta
+      name="description"
+      content="An MCP server for your fishing log that never gives away your spots."
+    />
+    <link rel="icon" href="./img/castlog-icon.png" type="image/png" />
+    <link rel="stylesheet" href="./fonts.css" />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="db-container">
+        <a class="brand" href="#top">
+          <img src="./img/castlog-icon.png" alt="" width="28" height="28" />
+          CastLog MCP
+        </a>
+        <nav class="site-nav" aria-label="Page">
+          <a href="#how">How it works</a>
+          <a href="#tools">Tools</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#start">Quick start</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="db-container">
+          <p class="hero-word">
+            <img src="./img/castlog-icon.png" alt="" width="64" height="64" />
+            CastLog MCP
+          </p>
+          <p class="lede">An MCP server for your fishing log that never gives away your spots.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#start">Try the demo</a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/anthonys1760/CastLog-mcp"
+             
+            >View on GitHub</a>
+          </div>
+          <div class="hero-cmd code-block">
+            <header>
+              <span>Local build (stdio). npm publish is pending.</span>
+              <button class="copy" type="button" aria-label="Copy install command">Copy</button>
+            </header>
+            <pre>node dist/cli.js --demo</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="how">
+        <div class="db-container">
+          <h2 class="section-title">How it works</h2>
+          <p class="lede">
+            Your MCP client talks to <code>castlog-mcp</code>. Demo mode ships first: no account, no production data, no outbound calls.
+          </p>
+          <div class="steps">
+            <article class="step">
+              <div class="step-n">1</div>
+              <h3>Connect a client</h3>
+              <p>Point an MCP client at the server over stdio or Streamable HTTP. The demo does not require a CastLog sign-in.</p>
+            </article>
+            <article class="step">
+              <div class="step-n">2</div>
+              <h3>Call read-only tools</h3>
+              <p>The four v1 tools, listed below. Every one is annotated <code>readOnlyHint: true</code>.</p>
+            </article>
+            <article class="step">
+              <div class="step-n">3</div>
+              <h3>Demo data answers</h3>
+              <p>Synthetic catches and recorded weather fixtures. No authentication, no production database, and no outbound API calls.</p>
+            </article>
+            <article class="step">
+              <div class="step-n">4</div>
+              <h3>Check before leaving</h3>
+              <p>Every response is validated against a strict output schema, then a fail-closed leak guard. Places leave only as aliases like <code>spot-7f3a</code>.</p>
+            </article>
+          </div>
+
+          <div class="flow" role="img" aria-label="Demo mode path: MCP client to castlog-mcp to the demo dataset. Account mode is planned: MCP client to castlog-mcp to your journal through RPCs after OAuth.">
+            <p class="flow-label">Demo mode <span class="badge">v1</span></p>
+            <div class="flow-row">
+              <div class="flow-node">
+                <strong>MCP client</strong>
+                <span>Cursor, VS Code, Claude Desktop, Claude Code</span>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">→</div>
+              <div class="flow-node">
+                <strong>castlog-mcp</strong>
+                <span>stdio or Streamable HTTP</span>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">→</div>
+              <div class="flow-node">
+                <strong>Demo dataset</strong>
+                <span>Synthetic catches and weather fixtures</span>
+              </div>
+            </div>
+            <p class="flow-label flow-label-next">Account mode <span class="badge badge-planned">Planned</span></p>
+            <div class="flow-row is-planned">
+              <div class="flow-node">
+                <strong>MCP client</strong>
+                <span>OAuth 2.1 sign-in with a CastLog account</span>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">→</div>
+              <div class="flow-node">
+                <strong>castlog-mcp</strong>
+                <span>Streamable HTTP, as your user</span>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">→</div>
+              <div class="flow-node">
+                <strong>Your journal</strong>
+                <span>Allowlisted fields only, via RPCs</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="flow arch">
+            <p class="flow-label">Demo-mode architecture</p>
+            <svg viewBox="0 0 360 630" role="img" aria-labelledby="arch-title arch-desc">
+              <title id="arch-title">Demo-mode architecture</title>
+              <desc id="arch-desc">MCP client to stdio and the stateless demo endpoint, then four read-only tools, bite-core, the leak guard, and synthetic data. Drawbridge is a later optional layer in front.</desc>
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 8 5 L 0 8.8 z" fill="#4bffa5" />
+                </marker>
+              </defs>
+              <style>
+                .box { fill: #0e0e14; stroke: rgba(255,255,255,0.18); }
+                .later { fill: rgba(245,197,107,0.08); stroke: #f5c56b; stroke-dasharray: 5 4; }
+                .label { font-family: Roboto, sans-serif; font-size: 14px; font-weight: 600; fill: #e8eaed; }
+                .sub { font-family: Roboto, sans-serif; font-size: 12px; fill: #a8b0ba; }
+                .tag { font-family: "Roboto Mono", ui-monospace, monospace; font-size: 11px; fill: #f5c56b; }
+              </style>
+              <rect class="box" x="40" y="16" width="280" height="52" rx="8" />
+              <text class="label" x="180" y="38" text-anchor="middle">MCP client</text>
+              <text class="sub" x="180" y="56" text-anchor="middle">Cursor, Claude Code, VS Code</text>
+              <line x1="180" y1="68" x2="180" y2="96" stroke="#f5c56b" stroke-dasharray="4 4" />
+              <rect class="later" x="40" y="100" width="280" height="64" rx="8" />
+              <text class="tag" x="180" y="122" text-anchor="middle">Later, optional, in front</text>
+              <text class="label" x="180" y="142" text-anchor="middle">Drawbridge</text>
+              <line x1="110" y1="164" x2="110" y2="196" stroke="#f5c56b" stroke-dasharray="4 4" />
+              <line x1="250" y1="164" x2="250" y2="196" stroke="#f5c56b" stroke-dasharray="4 4" />
+              <rect class="box" x="16" y="200" width="156" height="52" rx="8" />
+              <text class="label" x="94" y="222" text-anchor="middle">stdio</text>
+              <text class="sub" x="94" y="240" text-anchor="middle">--demo</text>
+              <rect class="box" x="188" y="200" width="156" height="52" rx="8" />
+              <text class="label" x="266" y="222" text-anchor="middle">Demo HTTP</text>
+              <text class="sub" x="266" y="240" text-anchor="middle">stateless, not deployed</text>
+              <line x1="94" y1="252" x2="180" y2="288" stroke="#4bffa5" marker-end="url(#arrow)" />
+              <line x1="266" y1="252" x2="180" y2="288" stroke="#4bffa5" marker-end="url(#arrow)" />
+              <rect class="box" x="40" y="292" width="280" height="64" rx="8" />
+              <text class="label" x="180" y="316" text-anchor="middle">4 read-only tools</text>
+              <text class="sub" x="180" y="336" text-anchor="middle">search, bite, conditions, patterns</text>
+              <line x1="180" y1="356" x2="180" y2="384" stroke="#4bffa5" marker-end="url(#arrow)" />
+              <rect class="box" x="40" y="388" width="280" height="48" rx="8" />
+              <text class="label" x="180" y="418" text-anchor="middle">bite-core</text>
+              <line x1="180" y1="436" x2="180" y2="464" stroke="#4bffa5" marker-end="url(#arrow)" />
+              <rect class="box" x="40" y="468" width="280" height="48" rx="8" />
+              <text class="label" x="180" y="498" text-anchor="middle">leak guard</text>
+              <line x1="180" y1="516" x2="180" y2="544" stroke="#4bffa5" marker-end="url(#arrow)" />
+              <rect class="box" x="40" y="548" width="280" height="64" rx="8" />
+              <text class="label" x="180" y="574" text-anchor="middle">Synthetic data</text>
+              <text class="sub" x="180" y="594" text-anchor="middle">recorded weather fixtures</text>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="tools">
+        <div class="db-container">
+          <h2 class="section-title">Tools</h2>
+          <p class="lede">
+            Four read-only tools in v1. Bite scores use the same scoring code as the CastLog app. Notes are excluded by default.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tool</th>
+                  <th>What it does</th>
+                  <th>Returns</th>
+                  <th>Annotations</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>search_catches</td>
+                  <td>Find catches by species, lure category, date range, or conditions.</td>
+                  <td>species, date, size, lure category, conditions bucket, spot alias, water type</td>
+                  <td class="anno">readOnlyHint</td>
+                </tr>
+                <tr>
+                  <td>bite_score</td>
+                  <td>Headline bite score and pressure trend for a spot alias (or a place resolved only on the server).</td>
+                  <td>score 0–100, label, pressure, conditions line, optional hourly bars</td>
+                  <td class="anno">readOnlyHint, idempotentHint</td>
+                </tr>
+                <tr>
+                  <td>conditions</td>
+                  <td>Current conditions for a spot alias. Wind is cardinal only. No location field.</td>
+                  <td>temperature, wind, pressure, moon, stale flag</td>
+                  <td class="anno">readOnlyHint, idempotentHint</td>
+                </tr>
+                <tr>
+                  <td>similar_weather_patterns</td>
+                  <td>What has worked in weather like this, aggregated over the caller’s own catches.</td>
+                  <td>matched bucket, top species and lures, size median, by water type, confidence</td>
+                  <td class="anno">readOnlyHint</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tool-cards">
+            <article class="tool-card">
+              <h3>search_catches</h3>
+              <p>Find catches by species, lure category, date range, or conditions.</p>
+              <p>Returns species, date, size, lure category, conditions bucket, spot alias, water type.</p>
+              <p class="anno"><code>readOnlyHint</code></p>
+            </article>
+            <article class="tool-card">
+              <h3>bite_score</h3>
+              <p>Headline bite score and pressure trend for a spot alias (or a place resolved only on the server).</p>
+              <p>Returns score 0–100, label, pressure, conditions line, optional hourly bars.</p>
+              <p class="anno"><code>readOnlyHint</code>, <code>idempotentHint</code></p>
+            </article>
+            <article class="tool-card">
+              <h3>conditions</h3>
+              <p>Current conditions for a spot alias. Wind is cardinal only. No location field.</p>
+              <p>Returns temperature, wind, pressure, moon, stale flag.</p>
+              <p class="anno"><code>readOnlyHint</code>, <code>idempotentHint</code></p>
+            </article>
+            <article class="tool-card">
+              <h3>similar_weather_patterns</h3>
+              <p>What has worked in weather like this, aggregated over the caller’s own catches.</p>
+              <p>Returns matched bucket, top species and lures, size median, by water type, confidence.</p>
+              <p class="anno"><code>readOnlyHint</code></p>
+            </article>
+          </div>
+
+          <p class="note">
+            Sample calls below are a recorded run of <code>node dist/cli.js --demo</code> on protocol 2026-07-28. The bite score <strong>67 / Good bite / Falling −3</strong> over a 6-hour window is that run, and it matches the golden fixture from CastLog PR #151. The page does not name the fixture location. Wind at 2 mph is the calm band.
+          </p>
+
+          <div class="panels">
+            <article class="panel-block">
+              <h3>search_catches</h3>
+              <p class="panel-meta">Request and response · demo mode · aliases only</p>
+              <div class="pair">
+                <div class="code-block">
+                  <header><span>tools/call</span></header>
+                  <pre>{
+  <span class="k">"name"</span>: <span class="s">"search_catches"</span>,
+  <span class="k">"arguments"</span>: {
+    <span class="k">"species"</span>: <span class="s">"largemouth bass"</span>,
+    <span class="k">"lure_category"</span>: <span class="s">"soft_plastic"</span>,
+    <span class="k">"conditions"</span>: { <span class="k">"pressure_trend"</span>: <span class="s">"falling"</span> },
+    <span class="k">"limit"</span>: <span class="n">3</span>
+  }
+}</pre>
+                </div>
+                <div class="code-block">
+                  <header><span>structuredContent</span></header>
+                  <pre>{
+  <span class="k">"catches"</span>: [
+    {
+      <span class="k">"species"</span>: <span class="s">"Largemouth bass"</span>,
+      <span class="k">"caught_local_date"</span>: <span class="s">"2026-11-10"</span>,
+      <span class="k">"size"</span>: { <span class="k">"length_in"</span>: <span class="n">12.5</span>, <span class="k">"weight_lb"</span>: <span class="n">2.6</span> },
+      <span class="k">"lure_category"</span>: <span class="s">"soft_plastic"</span>,
+      <span class="k">"conditions_bucket"</span>: {
+        <span class="k">"pressure_trend"</span>: <span class="s">"falling"</span>,
+        <span class="k">"wind_band"</span>: <span class="s">"calm"</span>,
+        <span class="k">"cloud_band"</span>: <span class="s">"overcast"</span>,
+        <span class="k">"temp_f_band"</span>: <span class="s">"65-75"</span>,
+        <span class="k">"moon_phase"</span>: <span class="s">"Waning gibbous"</span>
+      },
+      <span class="k">"spot_alias"</span>: <span class="s">"spot-7f3a"</span>,
+      <span class="k">"water_type"</span>: <span class="s">"reservoir"</span>
+    }
+  ],
+  <span class="k">"total_estimate"</span>: <span class="n">4</span>
+}</pre>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel-block">
+              <h3>bite_score</h3>
+              <p class="panel-meta">Request and response · recorded demo run</p>
+              <div class="pair">
+                <div class="code-block">
+                  <header><span>tools/call</span></header>
+                  <pre>{
+  <span class="k">"name"</span>: <span class="s">"bite_score"</span>,
+  <span class="k">"arguments"</span>: {
+    <span class="k">"where"</span>: { <span class="k">"spot_alias"</span>: <span class="s">"spot-7f3a"</span> }
+  }
+}</pre>
+                </div>
+                <div class="code-block">
+                  <header><span>structuredContent</span></header>
+                  <pre>{
+  <span class="k">"score"</span>: <span class="n">67</span>,
+  <span class="k">"label"</span>: <span class="s">"Good bite"</span>,
+  <span class="k">"pressure"</span>: {
+    <span class="k">"direction"</span>: <span class="s">"falling"</span>,
+    <span class="k">"delta_hpa"</span>: <span class="n">-3</span>,
+    <span class="k">"window_hours"</span>: <span class="n">6</span>,
+    <span class="k">"source"</span>: <span class="s">"forecast"</span>
+  },
+  <span class="k">"pressure_note"</span>: <span class="s">"Falling -3 / 6h"</span>,
+  <span class="k">"conditions_line"</span>: <span class="s">"Falling pressure · calm wind"</span>,
+  <span class="k">"species_adjusted"</span>: <span class="n">false</span>,
+  <span class="k">"weather_stale"</span>: <span class="n">false</span>
+}</pre>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel-block">
+              <h3>conditions</h3>
+              <p class="panel-meta">Request and response · recorded demo fixture · no location field</p>
+              <div class="pair">
+                <div class="code-block">
+                  <header><span>tools/call</span></header>
+                  <pre>{
+  <span class="k">"name"</span>: <span class="s">"conditions"</span>,
+  <span class="k">"arguments"</span>: {
+    <span class="k">"where"</span>: { <span class="k">"spot_alias"</span>: <span class="s">"spot-7f3a"</span> }
+  }
+}</pre>
+                </div>
+                <div class="code-block">
+                  <header><span>structuredContent</span></header>
+                  <pre>{
+  <span class="k">"at"</span>: <span class="s">"2026-11-29T21:34:00.000Z"</span>,
+  <span class="k">"temp_f"</span>: <span class="n">68</span>,
+  <span class="k">"feels_like_f"</span>: <span class="n">66</span>,
+  <span class="k">"wind_mph"</span>: <span class="n">2</span>,
+  <span class="k">"wind_dir_cardinal"</span>: <span class="s">"SE"</span>,
+  <span class="k">"gust_mph"</span>: <span class="n">4</span>,
+  <span class="k">"cloud_pct"</span>: <span class="n">80</span>,
+  <span class="k">"pressure_inhg"</span>: <span class="n">29.77</span>,
+  <span class="k">"pressure_trend"</span>: <span class="s">"falling"</span>,
+  <span class="k">"moon"</span>: {
+    <span class="k">"phase_name"</span>: <span class="s">"Waning gibbous"</span>,
+    <span class="k">"illumination"</span>: <span class="n">0.72</span>
+  },
+  <span class="k">"weather_stale"</span>: <span class="n">false</span>
+}</pre>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel-block">
+              <h3>similar_weather_patterns</h3>
+              <p class="panel-meta">Request and response · recorded demo fixture · aggregated</p>
+              <div class="pair">
+                <div class="code-block">
+                  <header><span>tools/call</span></header>
+                  <pre>{
+  <span class="k">"name"</span>: <span class="s">"similar_weather_patterns"</span>,
+  <span class="k">"arguments"</span>: {
+    <span class="k">"where"</span>: { <span class="k">"spot_alias"</span>: <span class="s">"spot-7f3a"</span> },
+    <span class="k">"species"</span>: <span class="s">"largemouth bass"</span>
+  }
+}</pre>
+                </div>
+                <div class="code-block">
+                  <header><span>structuredContent</span></header>
+                  <pre>{
+  <span class="k">"matched_on"</span>: {
+    <span class="k">"pressure_trend"</span>: <span class="s">"falling"</span>,
+    <span class="k">"wind_band"</span>: <span class="s">"calm"</span>,
+    <span class="k">"cloud_band"</span>: <span class="s">"overcast"</span>,
+    <span class="k">"temp_f_band"</span>: <span class="s">"65-75"</span>,
+    <span class="k">"moon_phase"</span>: <span class="s">"Waning gibbous"</span>
+  },
+  <span class="k">"sample_size"</span>: <span class="n">14</span>,
+  <span class="k">"top_species"</span>: [
+    { <span class="k">"species"</span>: <span class="s">"Largemouth bass"</span>, <span class="k">"count"</span>: <span class="n">14</span> }
+  ],
+  <span class="k">"top_lures"</span>: [
+    { <span class="k">"lure_category"</span>: <span class="s">"crankbait"</span>, <span class="k">"count"</span>: <span class="n">6</span> },
+    { <span class="k">"lure_category"</span>: <span class="s">"jig"</span>, <span class="k">"count"</span>: <span class="n">6</span> }
+  ],
+  <span class="k">"size_median"</span>: { <span class="k">"length_in"</span>: <span class="n">13.6</span>, <span class="k">"weight_lb"</span>: <span class="n">2.9</span> },
+  <span class="k">"by_water_type"</span>: [
+    { <span class="k">"water_type"</span>: <span class="s">"reservoir"</span>, <span class="k">"count"</span>: <span class="n">14</span> }
+  ],
+  <span class="k">"confidence"</span>: <span class="s">"medium"</span>
+}</pre>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="coming">
+            <div class="coming-head">
+              <span class="badge">v2</span>
+              <span class="badge badge-planned">Coming later</span>
+            </div>
+            <h3>log_catch</h3>
+            <p>
+              A write tool with confirmation (elicitation, or propose then commit). It is idempotent, forced private, and never accepts coordinates. Not in v1.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="privacy">
+        <div class="db-container">
+          <h2 class="section-title">Privacy model</h2>
+          <p class="lede">
+            Spots appear only as aliases like <code>spot-7f3a</code>, plus a water type. Coordinates, place names, notes, transcripts, photos, and tags are not returned. Demo mode enforces that with a strict output schema and a fail-closed leak guard. Account mode (planned) also enforces it in the database.
+          </p>
+
+          <div class="redact">
+            <div class="redact-col">
+              <h3>Never returned</h3>
+              <ul class="strip">
+                <li><span class="field">latitude</span><span class="val val-no">stripped</span></li>
+                <li><span class="field">longitude</span><span class="val val-no">stripped</span></li>
+                <li><span class="field">location</span><span class="val val-no">stripped</span></li>
+                <li><span class="field">lake_id</span><span class="val val-no">stripped</span></li>
+                <li><span class="field">lake_name</span><span class="val val-no">stripped</span></li>
+                <li><span class="field">notes</span><span class="val val-no">stripped</span></li>
+                <li><span class="field">raw_transcript</span><span class="val val-no">stripped</span></li>
+                <li><span class="field">image_path</span><span class="val val-no">stripped</span></li>
+                <li><span class="field">tags</span><span class="val val-no">stripped</span></li>
+              </ul>
+            </div>
+            <div class="redact-col">
+              <h3>What a tool may return</h3>
+              <ul class="strip">
+                <li><span class="field">species</span><span class="val val-ok">allowlisted</span></li>
+                <li><span class="field">caught_local_date</span><span class="val val-ok">date only</span></li>
+                <li><span class="field">size</span><span class="val val-ok">parsed numbers</span></li>
+                <li><span class="field">lure_category</span><span class="val val-ok">enum only</span></li>
+                <li><span class="field">conditions_bucket</span><span class="val val-ok">banded</span></li>
+                <li><span class="field">spot_alias</span><span class="val val-ok">spot-7f3a</span></li>
+                <li><span class="field">water_type</span><span class="val val-ok">lake · river · pond · reservoir</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="layers">
+            <article class="layer">
+              <div class="layer-n">R1</div>
+              <h3>Database first</h3>
+              <p>The server never selects from tables. In account mode (planned), restrictive policies block an OAuth token from reading base tables directly.</p>
+            </article>
+            <article class="layer">
+              <div class="layer-n">R2</div>
+              <h3>Allowlisted RPCs</h3>
+              <p>Planned for account mode: only <code>mcp_*</code> functions return data. Demo mode projects an allowlist in process. Aliases are not coordinates.</p>
+            </article>
+            <article class="layer">
+              <div class="layer-n">R3</div>
+              <h3>Strict schema</h3>
+              <p>Every tool has a strict <code>outputSchema</code> with <code>additionalProperties: false</code>. The server validates before returning.</p>
+            </article>
+            <article class="layer">
+              <div class="layer-n">R4</div>
+              <h3>Leak guard</h3>
+              <p>A fail-closed guard rejects any output string that looks like a coordinate pair. Demo mode still runs this path.</p>
+            </article>
+          </div>
+
+          <h3 class="section-title subhead">Threat model, condensed</h3>
+          <p class="lede">From the design’s STRIDE model. The full table lives in the threat-model doc once the repository is public.</p>
+          <div class="table-wrap">
+            <table class="data-table threat">
+              <thead>
+                <tr>
+                  <th>Threat</th>
+                  <th>Mitigation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Coordinates or place names leak</td>
+                  <td>Allowlisted RPCs, aliases, strict schema, fail-closed leak guard, and a redaction suite in CI.</td>
+                </tr>
+                <tr>
+                  <td>Prompt injection via notes or free text</td>
+                  <td>Notes off by default. When opted in later, they are sanitized, capped, and returned in a separate wrapped field. Lure and species are normalized to enums or keys.</td>
+                </tr>
+                <tr>
+                  <td>Tool-description poisoning or rug-pull</td>
+                  <td>Frozen, deterministic tool definitions, hashed in <code>tools.lock.json</code>, with semver and pinned installs.</td>
+                </tr>
+                <tr>
+                  <td>Over-broad privilege</td>
+                  <td>No service role. RPC-only access. Read-only tools in v1. Restrictive policies for OAuth tokens in account mode.</td>
+                </tr>
+                <tr>
+                  <td>Abuse or cost</td>
+                  <td>Per-IP and per-user limits, a weather cache, bounded inputs. Demo mode makes zero outbound calls.</td>
+                </tr>
+                <tr>
+                  <td>Confused deputy / token misuse</td>
+                  <td>Account mode validates audience against this server. Upstream weather uses the server’s own key, never a user token.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tool-cards">
+            <article class="tool-card">
+              <h3>Coordinates or place names leak</h3>
+              <p>Allowlisted RPCs, aliases, strict schema, fail-closed leak guard, and a redaction suite in CI.</p>
+            </article>
+            <article class="tool-card">
+              <h3>Prompt injection via notes or free text</h3>
+              <p>Notes off by default. When opted in later, they are sanitized, capped, and returned in a separate wrapped field. Lure and species are normalized to enums or keys.</p>
+            </article>
+            <article class="tool-card">
+              <h3>Tool-description poisoning or rug-pull</h3>
+              <p>Frozen, deterministic tool definitions, hashed in <code>tools.lock.json</code>, with semver and pinned installs.</p>
+            </article>
+            <article class="tool-card">
+              <h3>Over-broad privilege</h3>
+              <p>No service role. RPC-only access. Read-only tools in v1. Restrictive policies for OAuth tokens in account mode.</p>
+            </article>
+            <article class="tool-card">
+              <h3>Abuse or cost</h3>
+              <p>Per-IP and per-user limits, a weather cache, bounded inputs. Demo mode makes zero outbound calls.</p>
+            </article>
+            <article class="tool-card">
+              <h3>Confused deputy / token misuse</h3>
+              <p>Account mode validates audience against this server. Upstream weather uses the server’s own key, never a user token.</p>
+            </article>
+          </div>
+          <p class="note">
+            Recorded run, not a forecast. On 2026-11-30, <code>test/leak.test.ts</code> and <code>test/redaction.test.ts</code> passed (8 tests): live output of all four tools was clean, all 30 denylist phrases were rejected and not echoed, coordinate, DMS, labeled, high-precision, address, and banned-key fixtures failed closed, a poisoned row did not survive projection, 40 filter combinations stayed on the allowlist, and a cursor for another subject was rejected. Details are in <code>docs/redaction-results.md</code>.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="modes">
+        <div class="db-container">
+          <h2 class="section-title">Demo mode and account mode</h2>
+          <p class="lede">One codebase, two modes. Demo mode is the v1 headline. Account mode is planned and is not live.</p>
+          <div class="modes">
+            <article class="mode">
+              <span class="badge">v1 · ships first</span>
+              <h3>Demo mode</h3>
+              <p>Public, unauthenticated, and safe to try in half a minute.</p>
+              <ul>
+                <li>Run a local build with <code>node dist/cli.js --demo</code> (stdio). A stateless HTTP handler is in the repo and is not deployed.</li>
+                <li>Synthetic catches and recorded weather fixtures. No production data.</li>
+                <li>No auth and no outbound calls. Anonymous traffic stays off the CastLog project.</li>
+                <li>The full redaction path still runs, so the demo is also a live proof of the privacy model.</li>
+              </ul>
+            </article>
+            <article class="mode is-planned">
+              <span class="badge badge-planned">Planned</span>
+              <h3>Account mode</h3>
+              <p>Your own journal, behind OAuth 2.1, after the remaining auth and database work lands.</p>
+              <ul>
+                <li>Sign in with an existing CastLog account. Every call runs as your user. Row-level security applies.</li>
+                <li>The server calls allowlisted RPCs only. It never uses a service-role key.</li>
+                <li>Hosted as a Streamable HTTP endpoint on a Supabase Edge Function in the CastLog project.</li>
+                <li>Depends on a beta auth feature and on checks that are still open. It is not available in v1.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="drawbridge">
+        <div class="db-container">
+          <p class="eyebrow">Drawbridge-ready</p>
+          <h2 class="section-title">Designed to sit behind Drawbridge later</h2>
+          <p class="lede">
+            Drawbridge is not integrated in v1. The server is designed so it can be. Demo stdio is intended to work behind Drawbridge today. Account mode waits for Drawbridge’s HTTP client with OAuth.
+          </p>
+          <div class="flow" role="img" aria-label="Coming later: MCP client to Drawbridge to castlog-mcp.">
+            <p class="flow-label">Coming later <span class="badge badge-planned">Not in v1</span></p>
+            <div class="flow-row is-planned">
+              <div class="flow-node">
+                <strong>MCP client</strong>
+                <span>Agent talks to the gateway</span>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">→</div>
+              <div class="flow-node">
+                <strong>Drawbridge</strong>
+                <span>Pin, wrap, approve, audit</span>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">→</div>
+              <div class="flow-node">
+                <strong>castlog-mcp</strong>
+                <span>Frozen tools, honest annotations</span>
+              </div>
+            </div>
+          </div>
+          <p class="note">
+            Ready now: deterministic, hash-pinned tool definitions and honest <code>readOnlyHint</code> / <code>destructiveHint</code> annotations — the signals Drawbridge already pins and reads. When writes arrive in v2, a Drawbridge rule can hold them for approval, and untrusted notes (opt-in, later) use the same wrap convention. See <a href="https://anthonys1760.github.io/drawbridge">Drawbridge</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="start">
+        <div class="db-container">
+          <h2 class="section-title">Quick start</h2>
+          <p class="lede">
+            Demo mode over stdio. The package is not on npm yet, so these snippets run <code>dist/cli.js</code> from a checkout after <code>npm run build</code>. Replace the path. After a future publish, pin <code>npx -y castlog-mcp@0.1.0 --demo</code>. The HTTP handler is not deployed, so there is no host URL to paste.
+          </p>
+
+          <div class="install">
+            <input type="radio" name="install" id="tab-stdio" checked />
+            <input type="radio" name="install" id="tab-cursor" />
+            <input type="radio" name="install" id="tab-vscode" />
+            <input type="radio" name="install" id="tab-claude-code" />
+            <div class="tab-list" role="tablist" aria-label="Client config">
+              <label for="tab-stdio">stdio / Claude Desktop</label>
+              <label for="tab-cursor">Cursor</label>
+              <label for="tab-vscode">VS Code</label>
+              <label for="tab-claude-code">Claude Code</label>
+            </div>
+
+            <div class="tab-panel" id="panel-stdio">
+              <div class="code-block">
+                <header>
+                  <span>claude_desktop_config.json</span>
+                  <button class="copy" type="button" aria-label="Copy Claude Desktop config">Copy</button>
+                </header>
+                <pre>{
+  "mcpServers": {
+    "castlog": {
+      "command": "node",
+      "args": ["/absolute/path/to/CastLog-mcp/dist/cli.js", "--demo"]
+    }
+  }
+}</pre>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="panel-cursor">
+              <div class="code-block">
+                <header>
+                  <span>.cursor/mcp.json</span>
+                  <button class="copy" type="button" aria-label="Copy Cursor config">Copy</button>
+                </header>
+                <pre>{
+  "mcpServers": {
+    "castlog": {
+      "command": "node",
+      "args": ["/absolute/path/to/CastLog-mcp/dist/cli.js", "--demo"]
+    }
+  }
+}</pre>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="panel-vscode">
+              <div class="code-block">
+                <header>
+                  <span>.vscode/mcp.json</span>
+                  <button class="copy" type="button" aria-label="Copy VS Code config">Copy</button>
+                </header>
+                <pre>{
+  "servers": {
+    "castlog": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/absolute/path/to/CastLog-mcp/dist/cli.js", "--demo"]
+    }
+  }
+}</pre>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="panel-claude-code">
+              <div class="code-block">
+                <header>
+                  <span>Terminal</span>
+                  <button class="copy" type="button" aria-label="Copy Claude Code command">Copy</button>
+                </header>
+                <pre>claude mcp add castlog -- node /absolute/path/to/CastLog-mcp/dist/cli.js --demo</pre>
+              </div>
+            </div>
+          </div>
+          <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="db-container">
+        <p>
+          Unreleased 0.1.0. MIT License, copyright 2026 Anthony Smith. Private repository. SECURITY.md, THREAT_MODEL.md, and CHANGELOG.md are in the repo. GitHub Pages is not enabled.
+        </p>
+        <nav aria-label="Footer">
+          <a href="https://anthonysdigital.net">Portfolio</a>
+          <a href="https://github.com/anthonys1760/CastLog-mcp">GitHub</a>
+          <a href="#privacy">Threat model</a>
+          <a href="https://anthonys1760.github.io/drawbridge">Drawbridge</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var status = document.getElementById("copy-status");
+        document.querySelectorAll(".copy").forEach(function (button) {
+          button.addEventListener("click", function () {
+            var pre = button.parentElement.nextElementSibling;
+            var label = button.getAttribute("aria-label") || "Copy";
+            var text = pre ? pre.innerText : "";
+            navigator.clipboard.writeText(text).then(function () {
+              button.textContent = "Copied";
+              if (status) status.textContent = "Copied";
+              window.setTimeout(function () {
+                button.textContent = "Copy";
+                if (status) status.textContent = "";
+              }, 1500);
+            }).catch(function () {
+              if (status) status.textContent = label + " failed";
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

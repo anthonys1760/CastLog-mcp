@@ -1,0 +1,6 @@
+dist
+node_modules
+coverage
+src/demo/fixtures
+site
+package-lock.json

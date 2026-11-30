@@ -1,0 +1,24 @@
+{
+  "algorithm": "sha256",
+  "canonical": "sorted-keys-json",
+  "spec": "2026-07-28",
+  "note": "A tool-definition change is at least a minor version bump and needs a CHANGELOG entry.",
+  "tools": [
+    {
+      "name": "search_catches",
+      "sha256": "0f0769d0f60584f48d524514147ab7782513b8e4edab686442175badc9e55360"
+    },
+    {
+      "name": "bite_score",
+      "sha256": "117200ca8772c1b33c6e0ff3c7628e7ee6ee7ded8ce5e3e0899c1563c3525450"
+    },
+    {
+      "name": "conditions",
+      "sha256": "f7474ee473d9202a0510df0bf3992b463adaeb767fc1b436956f4fcefa1b2792"
+    },
+    {
+      "name": "similar_weather_patterns",
+      "sha256": "ec70a0a66bfa216c08d70a76fe179264ac89ec32ac5a3af7ba861088fd74bc10"
+    }
+  ]
+}
