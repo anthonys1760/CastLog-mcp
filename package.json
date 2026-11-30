@@ -4,7 +4,7 @@
   "description": "Read-only MCP server for a fishing log. Demo mode serves synthetic catches and recorded weather. Account mode is planned.",
   "type": "module",
   "license": "MIT",
-  "private": false,
+  "private": true,
   "repository": {
     "type": "git",
     "url": "git+https://github.com/anthonys1760/CastLog-mcp.git"
@@ -25,10 +25,6 @@
     "README.md",
     "CHANGELOG.md"
   ],
-  "publishConfig": {
-    "access": "public",
-    "provenance": true
-  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node scripts/copy-fixtures.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
@@ -41,8 +37,7 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "generate:demo": "tsx scripts/generate-demo-data.ts",
     "record:demo": "tsx scripts/record-demo.ts",
-    "prepack": "npm run build",
-    "prepublishOnly": "npm run build"
+    "prepack": "npm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",

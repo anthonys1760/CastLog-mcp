@@ -20,7 +20,7 @@ node dist/cli.js --demo
 
 `npm run record:demo` prints a transcript from the built server. Update `docs/demo-transcript.md` and `site/` when that output changes, and say that the page shows a recorded run.
 
-If you change a tool schema, run `npx tsx scripts/check-tools-lock.ts --write`, bump the version, and add a CHANGELOG entry. A tool-definition change is at least a minor bump. Removing a field is major.
+If you change a tool schema, run `npm exec -- tsx scripts/check-tools-lock.ts --write`, bump the version, and add a CHANGELOG entry. A tool-definition change is at least a minor bump. Removing a field is major.
 
 ## Data rules
 
@@ -28,14 +28,9 @@ If you change a tool schema, run `npx tsx scripts/check-tools-lock.ts --write`, 
 - The water-name denylist belongs in the leak guard and its tests. Do not copy those names into the landing page, the demo dataset, or example tool output.
 - Do not add a Supabase client, an OAuth path, or a production CastLog credential. Account mode is Planned.
 
-## Publishing
+## Pages
 
-`npm publish` is `.github/workflows/publish.yml`, triggered by a published GitHub Release or by `workflow_dispatch`. It requests `id-token: write` and runs `npm publish --provenance --access public`.
-
-- With the `NPM_TOKEN` repository secret, the job authenticates as `NODE_AUTH_TOKEN`.
-- Without that secret, the job deletes the empty auth-token line `setup-node` writes and npm 11 uses trusted publishing (OIDC). Configure the trusted publisher on npmjs.com for `anthonys1760/CastLog-mcp`, workflow `publish`. The token can be removed once that succeeds.
-
-Do not publish from a workstation. The Pages workflow deploys `site/` on a push to `main` only after the repository's Pages source is GitHub Actions.
+The package is private. Do not publish it. The Pages workflow deploys `site/` on a push to `main` only after the repository's Pages source is GitHub Actions.
 
 ## Secrets
 

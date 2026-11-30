@@ -1,6 +1,6 @@
 # Redaction results
 
-Recorded run, not a forecast. Local command: `npx tsx --test test/leak.test.ts test/redaction.test.ts` on 2026-11-30. Both files passed (8 tests). The same tests run again inside `npm test` (19 tests, all passed) and in CI.
+Recorded run, not a forecast. Local command: `npm run test:leak` on 2026-11-30. Both files passed (8 tests). The same tests run again inside `npm test` (19 tests, all passed) and in CI.
 
 | Check                                                                                       | Result                                                                                                                          |
 | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |

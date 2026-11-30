@@ -231,6 +231,35 @@ test('demo HTTP rejects a foreign origin and host, caps the body, and rate limit
   assert.equal(health.mode, 'demo');
   assert.equal(health.name, 'castlog-mcp');
 
+  const rootHealth = await handleDemoHttp(
+    new Request('http://castlog-mcp.vercel.app/', {
+      method: 'GET',
+      headers: { host: 'castlog-mcp.vercel.app' },
+    }),
+  );
+  assert.equal(rootHealth.status, 200);
+  assert.equal(((await rootHealth.json()) as { ok: boolean }).ok, true);
+
+  const rewritten = await handleDemoHttp(
+    new Request('http://castlog-mcp.vercel.app/api/mcp?castlog=health', {
+      method: 'GET',
+      headers: { host: 'castlog-mcp.vercel.app' },
+    }),
+  );
+  assert.equal(rewritten.status, 200);
+  assert.equal(((await rewritten.json()) as { mode: string }).mode, 'demo');
+
+  const mcpPath = await handleDemoHttp(
+    new Request('http://castlog-mcp.vercel.app/api/mcp', {
+      method: 'POST',
+      headers: { host: 'castlog-mcp.vercel.app', 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping' }),
+    }),
+  );
+  assert.notEqual(mcpPath.status, 403);
+  const mcpBody = await mcpPath.text();
+  assert.equal(mcpBody.includes('"mode"'), false);
+
   const nested = await handleDemoHttp(
     new Request('http://evil.vercel.app.example/health', {
       method: 'GET',

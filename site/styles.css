@@ -579,6 +579,7 @@ button, .btn { font-family: inherit; cursor: pointer; }
   overflow: hidden;
   min-width: 0;
 }
+.tab-panel .code-block + .code-block { margin-top: var(--space-4); }
 .code-block header {
   display: flex;
   align-items: center;
@@ -654,18 +655,18 @@ button, .btn { font-family: inherit; cursor: pointer; }
   pointer-events: none;
 }
 .tab-panel { display: none; }
-#tab-stdio:checked ~ .tab-list label[for="tab-stdio"],
+#tab-clone:checked ~ .tab-list label[for="tab-clone"],
 #tab-cursor:checked ~ .tab-list label[for="tab-cursor"],
-#tab-vscode:checked ~ .tab-list label[for="tab-vscode"],
-#tab-claude-code:checked ~ .tab-list label[for="tab-claude-code"] {
+#tab-claude-code:checked ~ .tab-list label[for="tab-claude-code"],
+#tab-hosted:checked ~ .tab-list label[for="tab-hosted"] {
   background: var(--mint-soft);
   border-color: transparent;
   color: var(--mint);
 }
-#tab-stdio:checked ~ #panel-stdio,
+#tab-clone:checked ~ #panel-clone,
 #tab-cursor:checked ~ #panel-cursor,
-#tab-vscode:checked ~ #panel-vscode,
-#tab-claude-code:checked ~ #panel-claude-code { display: block; }
+#tab-claude-code:checked ~ #panel-claude-code,
+#tab-hosted:checked ~ #panel-hosted { display: block; }
 
 .site-footer {
   border-top: 1px solid var(--border);
