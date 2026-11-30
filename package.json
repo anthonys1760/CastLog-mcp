@@ -1,0 +1,56 @@
+{
+  "name": "castlog-mcp",
+  "version": "0.1.0",
+  "description": "Read-only MCP server for a fishing log. Demo mode serves synthetic catches and recorded weather. Account mode is planned.",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "castlog-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-fixtures.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "tsx --test test/**/*.test.ts",
+    "test:leak": "tsx --test test/leak.test.ts test/redaction.test.ts",
+    "check:tools": "tsx scripts/check-tools-lock.ts",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "generate:demo": "tsx scripts/generate-demo-data.ts",
+    "record:demo": "tsx scripts/record-demo.ts",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "@upstash/ratelimit": "2.0.6",
+    "@upstash/redis": "1.35.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/node": "22.19.1",
+    "eslint": "9.39.1",
+    "globals": "16.5.0",
+    "prettier": "3.6.2",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.48.0"
+  }
+}
