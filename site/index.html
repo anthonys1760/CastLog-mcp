@@ -49,10 +49,10 @@
           </div>
           <div class="hero-cmd code-block">
             <header>
-              <span>Local build (stdio). npm publish is pending.</span>
+              <span>Demo (stdio), pin 0.1.0</span>
               <button class="copy" type="button" aria-label="Copy install command">Copy</button>
             </header>
-            <pre>node dist/cli.js --demo</pre>
+            <pre>npx -y castlog-mcp@0.1.0 --demo</pre>
           </div>
         </div>
       </section>
@@ -154,7 +154,7 @@
               <text class="sub" x="94" y="240" text-anchor="middle">--demo</text>
               <rect class="box" x="188" y="200" width="156" height="52" rx="8" />
               <text class="label" x="266" y="222" text-anchor="middle">Demo HTTP</text>
-              <text class="sub" x="266" y="240" text-anchor="middle">stateless, not deployed</text>
+              <text class="sub" x="266" y="240" text-anchor="middle">stateless HTTP</text>
               <line x1="94" y1="252" x2="180" y2="288" stroke="#4bffa5" marker-end="url(#arrow)" />
               <line x1="266" y1="252" x2="180" y2="288" stroke="#4bffa5" marker-end="url(#arrow)" />
               <rect class="box" x="40" y="292" width="280" height="64" rx="8" />
@@ -557,7 +557,7 @@
               <h3>Demo mode</h3>
               <p>Public, unauthenticated, and safe to try in half a minute.</p>
               <ul>
-                <li>Run a local build with <code>node dist/cli.js --demo</code> (stdio). A stateless HTTP handler is in the repo and is not deployed.</li>
+                <li>Run <code>npx -y castlog-mcp@0.1.0 --demo</code> (stdio). The HTTP handler is ready for a Vercel Hobby project. No paid add-on.</li>
                 <li>Synthetic catches and recorded weather fixtures. No production data.</li>
                 <li>No auth and no outbound calls. Anonymous traffic stays off the CastLog project.</li>
                 <li>The full redaction path still runs, so the demo is also a live proof of the privacy model.</li>
@@ -614,7 +614,7 @@
         <div class="db-container">
           <h2 class="section-title">Quick start</h2>
           <p class="lede">
-            Demo mode over stdio. The package is not on npm yet, so these snippets run <code>dist/cli.js</code> from a checkout after <code>npm run build</code>. Replace the path. After a future publish, pin <code>npx -y castlog-mcp@0.1.0 --demo</code>. The HTTP handler is not deployed, so there is no host URL to paste.
+            Demo mode over stdio. These snippets pin <a href="https://www.npmjs.com/package/castlog-mcp"><code>castlog-mcp@0.1.0</code></a>. A checkout can still run <code>node dist/cli.js --demo</code> after <code>npm run build</code>. This page does not invent a hosted MCP URL.
           </p>
 
           <div class="install">
@@ -638,8 +638,8 @@
                 <pre>{
   "mcpServers": {
     "castlog": {
-      "command": "node",
-      "args": ["/absolute/path/to/CastLog-mcp/dist/cli.js", "--demo"]
+      "command": "npx",
+      "args": ["-y", "castlog-mcp@0.1.0", "--demo"]
     }
   }
 }</pre>
@@ -655,8 +655,8 @@
                 <pre>{
   "mcpServers": {
     "castlog": {
-      "command": "node",
-      "args": ["/absolute/path/to/CastLog-mcp/dist/cli.js", "--demo"]
+      "command": "npx",
+      "args": ["-y", "castlog-mcp@0.1.0", "--demo"]
     }
   }
 }</pre>
@@ -673,8 +673,8 @@
   "servers": {
     "castlog": {
       "type": "stdio",
-      "command": "node",
-      "args": ["/absolute/path/to/CastLog-mcp/dist/cli.js", "--demo"]
+      "command": "npx",
+      "args": ["-y", "castlog-mcp@0.1.0", "--demo"]
     }
   }
 }</pre>
@@ -687,7 +687,7 @@
                   <span>Terminal</span>
                   <button class="copy" type="button" aria-label="Copy Claude Code command">Copy</button>
                 </header>
-                <pre>claude mcp add castlog -- node /absolute/path/to/CastLog-mcp/dist/cli.js --demo</pre>
+                <pre>claude mcp add castlog -- npx -y castlog-mcp@0.1.0 --demo</pre>
               </div>
             </div>
           </div>
@@ -699,11 +699,12 @@
     <footer class="site-footer">
       <div class="db-container">
         <p>
-          Unreleased 0.1.0. MIT License, copyright 2026 Anthony Smith. Private repository. SECURITY.md, THREAT_MODEL.md, and CHANGELOG.md are in the repo. GitHub Pages is not enabled.
+          0.1.0. MIT License, copyright 2026 Anthony Smith. Source and docs are in the repository.
         </p>
         <nav aria-label="Footer">
           <a href="https://anthonysdigital.net">Portfolio</a>
           <a href="https://github.com/anthonys1760/CastLog-mcp">GitHub</a>
+          <a href="https://www.npmjs.com/package/castlog-mcp">npm</a>
           <a href="#privacy">Threat model</a>
           <a href="https://anthonys1760.github.io/drawbridge">Drawbridge</a>
         </nav>

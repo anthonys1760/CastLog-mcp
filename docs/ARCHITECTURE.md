@@ -30,7 +30,7 @@ What is actually in the process:
 - **bite-core** (`src/bite-core`) is dependency-free. `bite-now.ts` is the app's scorer. `scoreSlot` and the species profiles are the pure half of `fish-score.ts`, without image maps. Labels match `heroScoreLabel`. Habitat classification is ported and tested. Tool `water_type` is a separate enum: `lake`, `river`, `pond`, `reservoir`, or `unknown`.
 - **Demo data** is generated with a fixed seed and committed as JSON. Spots are aliases. The clock is frozen at the golden fixture instant so `spot-7f3a` scores 67 / Good bite / Falling with delta -3 over 6 hours. `weather_stale` is false. There is no geocoder and no weather API.
 - **Leak guard** scans tool output for coordinate-like numbers, coordinate keys, street addresses, and a denylist of real water names. A hit throws before the response is returned.
-- **HTTP** (`api/mcp.ts`) checks `Host` and `Origin`, rejects bodies over 64 KB, and rate-limits per IP (20/min). Upstash is used when both REST env vars are set. Otherwise the limiter is in memory. This function is not deployed.
+- **HTTP** (`api/mcp.ts`) checks `Host` and `Origin`, rejects bodies over 64 KB, and rate-limits per IP (20/min). Upstash is used when both REST env vars are set. Otherwise the limiter is in memory. Default hosts are localhost and `*.vercel.app`. `GET /health` returns a short status JSON. CI does not deploy it.
 
 ## Account mode (Planned)
 

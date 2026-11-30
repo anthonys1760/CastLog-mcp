@@ -1,6 +1,6 @@
 # Contributing
 
-This repository is private. Open a pull request into `main` for review. Do not merge, publish, tag, deploy, or change repository visibility unless Anthony has said yes in the thread.
+Open a pull request into `main` for review. Do not merge, tag, publish, deploy, or change repository visibility from a pull request. Those steps are listed in the README and stay manual.
 
 ## Local checks
 
@@ -28,6 +28,15 @@ If you change a tool schema, run `npx tsx scripts/check-tools-lock.ts --write`, 
 - The water-name denylist belongs in the leak guard and its tests. Do not copy those names into the landing page, the demo dataset, or example tool output.
 - Do not add a Supabase client, an OAuth path, or a production CastLog credential. Account mode is Planned.
 
+## Publishing
+
+`npm publish` is `.github/workflows/publish.yml`, triggered by a published GitHub Release or by `workflow_dispatch`. It requests `id-token: write` and runs `npm publish --provenance --access public`.
+
+- With the `NPM_TOKEN` repository secret, the job authenticates as `NODE_AUTH_TOKEN`.
+- Without that secret, the job deletes the empty auth-token line `setup-node` writes and npm 11 uses trusted publishing (OIDC). Configure the trusted publisher on npmjs.com for `anthonys1760/CastLog-mcp`, workflow `publish`. The token can be removed once that succeeds.
+
+Do not publish from a workstation. The Pages workflow deploys `site/` on a push to `main` only after the repository's Pages source is GitHub Actions.
+
 ## Secrets
 
-`.env` is gitignored. `.env.example` lists optional Upstash variable names and contains no values. CI greps the tree for service-role and similar names and runs gitleaks.
+`.env` is gitignored. `.env.example` lists optional variable names and contains no values. None are required. CI greps the tree for service-role and similar names and runs gitleaks.

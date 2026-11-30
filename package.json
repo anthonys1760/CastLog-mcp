@@ -5,6 +5,14 @@
   "type": "module",
   "license": "MIT",
   "private": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anthonys1760/CastLog-mcp.git"
+  },
+  "homepage": "https://anthonys1760.github.io/CastLog-mcp/",
+  "bugs": {
+    "url": "https://github.com/anthonys1760/CastLog-mcp/issues"
+  },
   "engines": {
     "node": ">=22"
   },
@@ -15,8 +23,7 @@
     "dist",
     "LICENSE",
     "README.md",
-    "CHANGELOG.md",
-    "SECURITY.md"
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "access": "public",
@@ -34,7 +41,8 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "generate:demo": "tsx scripts/generate-demo-data.ts",
     "record:demo": "tsx scripts/record-demo.ts",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",
