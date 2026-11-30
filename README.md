@@ -26,13 +26,15 @@ Landing page: [https://anthonys1760.github.io/CastLog-mcp/](https://anthonys1760
 
 ## Demo quickstart
 
-Requires Node.js 22. The package is private. Clone and build:
+Two ways to try it. You need Node.js 22.
+
+Run it locally. Clone the repository, then install and build:
 
 ```bash
 git clone https://github.com/anthonys1760/CastLog-mcp.git && cd CastLog-mcp && npm ci && npm run build
 ```
 
-Without `--demo` the process prints that account mode is Planned and exits nonzero.
+Point your client at `node /path/to/CastLog-mcp/dist/cli.js --demo`. Without `--demo`, the process says account mode is planned and exits.
 
 ### Local stdio
 
@@ -67,6 +69,8 @@ claude mcp add castlog -- node /absolute/path/to/CastLog-mcp/dist/cli.js --demo
 ```
 
 ### Hosted demo
+
+Or connect to the hosted demo.
 
 Streamable HTTP: https://castlog-mcp.vercel.app/api/mcp
 

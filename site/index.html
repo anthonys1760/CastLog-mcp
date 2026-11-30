@@ -478,7 +478,7 @@
           </div>
 
           <h3 class="section-title subhead">Threat model, condensed</h3>
-          <p class="lede">From the design’s STRIDE model. The full table lives in the threat-model doc once the repository is public.</p>
+          <p class="lede">From the design’s STRIDE model. The full table is in the repository’s threat-model doc.</p>
           <div class="table-wrap">
             <table class="data-table threat">
               <thead>
@@ -557,9 +557,9 @@
               <h3>Demo mode</h3>
               <p>Public, unauthenticated, and safe to try in half a minute.</p>
               <ul>
-                <li>Clone the repository, then run <code>node dist/cli.js --demo</code>. Or connect a client to the hosted demo in Quick start. No paid add-on.</li>
+                <li>Clone the repository, run <code>npm ci &amp;&amp; npm run build</code>, then point your client at <code>node /path/to/CastLog-mcp/dist/cli.js --demo</code>. Or use the hosted demo in Quick start.</li>
                 <li>Synthetic catches and recorded weather fixtures. No production data.</li>
-                <li>No auth and no outbound calls. Anonymous traffic stays off the CastLog project.</li>
+                <li>No sign-in and no outbound calls.</li>
                 <li>The full redaction path still runs, so the demo is also a live proof of the privacy model.</li>
               </ul>
             </article>
@@ -614,7 +614,7 @@
         <div class="db-container">
           <h2 class="section-title">Quick start</h2>
           <p class="lede">
-            The package is private. Clone and build, then point a client at <code>dist/cli.js</code>. The hosted Streamable HTTP demo is the last tab. Its URL is the <code>data-demo-url</code> on this section, filled into that tab when the page loads.
+            Two ways to try it. Run it locally: clone this repository, run <code>npm ci &amp;&amp; npm run build</code>, then point your client at <code>node /path/to/CastLog-mcp/dist/cli.js --demo</code>. Or connect to the hosted demo at <code>https://castlog-mcp.vercel.app/api/mcp</code>.
           </p>
 
           <div class="install">
